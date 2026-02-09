@@ -1,0 +1,19 @@
+{
+  "project_info": {
+    "project_number": "548980624481",
+    "project_id": "smartstop-app",
+    "storage_bucket": "smartstop-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:548980624481:android:5ac59749d77d13230a6e20",
+        "android_client_info": { "package_name": "com.gazel.driver" }
+      },
+      "oauth_client": [],
+      "api_key": [{ "current_key": "AIzaSyCEJ4psgpVwxjrHqJSpHdM40LhU-Xenk24" }],
+      "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+    }
+  ],
+  "configuration_version": "1"
+}

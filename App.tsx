@@ -1,45 +1,47 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React, { useEffect, useState } from 'react';
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { subscribeToAuth } from './src/services/authService';
+import LoginScreen from './src/screens/LoginScreen';
+import GazelNumberScreen from './src/screens/GazelNumberScreen';
+import TrackingScreen from './src/screens/TrackingScreen';
+import { signOut } from './src/services/authService';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+export default function App() {
+  const [user, setUser] = useState<{ uid: string } | null>(null);
+  const [gazelNumber, setGazelNumber] = useState<string | null>(null);
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+  useEffect(() => {
+    return subscribeToAuth((u) => setUser(u ?? null));
+  }, []);
+
+  const handleLogout = async () => {
+    await signOut();
+    setGazelNumber(null);
+  };
+
+  if (!user) {
+    return (
+      <SafeAreaProvider>
+        <LoginScreen />
+        <StatusBar style="auto" />
+      </SafeAreaProvider>
+    );
+  }
+
+  if (!gazelNumber) {
+    return (
+      <SafeAreaProvider>
+        <GazelNumberScreen onSelect={setGazelNumber} />
+        <StatusBar style="auto" />
+      </SafeAreaProvider>
+    );
+  }
 
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+      <TrackingScreen gazelNumber={gazelNumber} onLogout={handleLogout} />
+      <StatusBar style="auto" />
     </SafeAreaProvider>
   );
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;
