@@ -25,7 +25,7 @@ export default function GazelNumberScreen({ onSelect }: Props) {
     }
     if (!/^\d+$/.test(num)) {
       Alert.alert('Ошибка', 'Номер должен содержать только цифры');
-      return; 
+      return;
     }
     onSelect(num);
   };

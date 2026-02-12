@@ -1,3 +1,5 @@
+import { useMemo } from 'react';
+
 export interface StopCoords {
   lat: number;
   lng: number;
@@ -7,8 +9,6 @@ const STUB_STOPS: Record<string, StopCoords> = {
   stop1: { lat: 55.7558, lng: 37.6173 },
   stop2: { lat: 55.7522, lng: 37.6156 },
 };
-
-import { useMemo } from 'react';
 
 export const useEta = (
   currentLat: number,

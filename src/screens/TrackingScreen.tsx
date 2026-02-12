@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -26,6 +26,7 @@ export default function TrackingScreen({ gazelNumber, onLogout }: Props) {
     speedKmh: number;
   } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const unsubscribeRef = useRef<(() => void) | null>(null);
 
   const etaMinutes = useEta(
     coords?.lat ?? 0,
@@ -34,8 +35,6 @@ export default function TrackingScreen({ gazelNumber, onLogout }: Props) {
   );
 
   useEffect(() => {
-    let unsubscribe: (() => void) | undefined;
-
     const start = async () => {
       const granted = await requestPermissions();
       if (!granted) {
@@ -52,7 +51,7 @@ export default function TrackingScreen({ gazelNumber, onLogout }: Props) {
         });
       }
 
-      unsubscribe = watchPosition(
+      unsubscribeRef.current = watchPosition(
         (loc) =>
           setCoords({
             lat: loc.latitude,
@@ -64,7 +63,7 @@ export default function TrackingScreen({ gazelNumber, onLogout }: Props) {
     };
 
     start();
-    return () => unsubscribe?.();
+    return () => unsubscribeRef.current?.();
   }, []);
 
   useEffect(() => {

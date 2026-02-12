@@ -10,7 +10,7 @@ export interface LocationData {
 
 export const updateLiveLocation = async (
   gazelNumber: string,
-  data: LocationData
+  data: LocationData,
 ): Promise<void> => {
   await setDoc(doc(db, 'liveLocations', `gazel_${gazelNumber}`), data);
 };
